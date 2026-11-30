@@ -16,13 +16,13 @@
     FROM rental;
       -- - *Hint: To do this, use the `rental` table, and the `DATEDIFF()` function to subtract the earliest date in the `rental_date` column from the latest date.*
 	-- - 2.2 Retrieve rental information and add two additional columns to show the **month and weekday of the rental**. Return 20 rows of results.
-SELECT*, monthname(rental_date),dayofweek(rental_date)
+SELECT*, monthname(rental_date),elt(dayofweek(rental_date), 'monday', 'thuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday') as day_of_week
 FROM rental
 LIMIT 20;
 
 
 	-- - 2.3 *Bonus: Retrieve rental information and add an additional column called `DAY_TYPE` with values **'weekend' or 'workday'**, depending on the day of the week.*
-    SELECT*, If(dayofweek(rental_date)>5,'weekend','weekday')AS day_type
+    SELECT*, If(dayofweek(rental_date)>5,'weekend','workday')AS day_type
 FROM rental;
       -- - *Hint: use a conditional expression.*
 -- 3. You need to ensure that customers can easily access information about the movie collection. To achieve this, retrieve the **film titles and their rental duration**. If any rental duration value is **NULL, replace** it with the string **'Not Available'**. Sort the results of the film title in ascending order.
@@ -30,7 +30,7 @@ FROM rental;
    -- - *Hint: Look for the `IFNULL()` function.*
 SELECT title, IFNULL(rental_duration,'Not available') AS rental_duration_value
 FROM film
-ORDER BY rental_duration_value ASC ;
+ORDER BY title ASC ;
 -- 4. *Bonus: The marketing team for the movie rental company now needs to create a personalized email campaign for customers. To achieve this, you need to retrieve the **concatenated first and last names of customers**, along with the **first 3 characters of their email** address, so that you can address them by their first name and use their email address to send personalized recommendations. The results should be ordered by last name in ascending order to make it easier to use the data.*
 SELECT concat(first_name,last_name) as names,substring(email,1,3) as personal
 FROM customer
