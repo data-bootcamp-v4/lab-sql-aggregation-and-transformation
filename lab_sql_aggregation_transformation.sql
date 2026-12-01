@@ -32,7 +32,7 @@ LIMIT 20;
 -- 2.3 Bonus: Retrieve rental information and add an additional column called DAY_TYPE with values 'weekend' or 'workday', depending on the day of the week.
 -- Hint: use a conditional expression.
 SELECT rental_id,rental_date,inventory_id,customer_id,return_date,staff_id, MONTHNAME(rental_date) AS rental_month, DAYNAME(rental_date) AS rental_weekday, 
-CASE WHEN (rental_date) IN (1,7) THEN 'weekend'
+CASE WHEN DAYNAME(rental_date) IN ('saturday', 'sunday') THEN 'weekend'
 ELSE 'weekday'
 END AS DAY_TYPE
 FROM rental
@@ -44,7 +44,7 @@ LIMIT 20;
 -- Please note that even if there are currently no null values in the rental duration column, the query should still be written to handle such cases in the future.
 -- Hint: Look for the IFNULL() function.
 SELECT title, 
-IFNULL(CAST(rental_duration AS CHAR), 'Not available') AS rental_duration 
+IFNULL(CAST(rental_duration AS CHAR), 'Not Available') AS rental_duration 
 FROM film
 ORDER BY title ASC;
 
