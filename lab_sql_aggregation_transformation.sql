@@ -73,7 +73,7 @@ ORDER BY total_films DESC;
 -- Round off the average lengths to two decimal places. This will help identify popular movie lengths for each category.
 SELECT rating, ROUND(AVG(length),2) AS mean_duration  FROM film
 GROUP BY rating
-ORDER BY mean_duration;
+ORDER BY mean_duration DESC;
 
 -- 2.2 Identify which ratings have a mean duration of over two hours in order to help select films for customers who prefer longer movies.
 SELECT ROUND(AVG(length)/60,2) AS avg_duration, rating
