@@ -9,7 +9,7 @@ FROM film;
 
 -- 1.2.
 
-SELECT FLOOR(AVG(length)/60) AS Hours, FLOOR(AVG(length)%60) AS Minutes
+SELECT FLOOR(AVG(length)/60) AS Hours, ROUND(AVG(length)%60) AS Minutes
 FROM film;
 
 -- 2.
@@ -18,7 +18,7 @@ SELECT DATEDIFF(MAX(rental_date),MIN(rental_date)) AS "Operating Total Days"
 FROM rental;
 
 -- 2.2.
-SELECT rental_id, rental_date, MONTHNAME(rental_date) AS "Month", DAYNAME(rental_date) AS "Weekday"
+SELECT * , MONTHNAME(rental_date) AS "Month", DAYNAME(rental_date) AS "Weekday"
 FROm rental
 LIMIT 20;
 
@@ -33,7 +33,7 @@ ORDER BY title;
 
 -- 1.
 -- 1.1
-SELECT COUNT(release_year) AS "Total Releases"
+SELECT COUNT(film) AS "Total Releases"
 FROM film;
 
 -- 1.2
@@ -58,5 +58,5 @@ ORDER BY mean_films DESC;
 SELECT rating, ROUND(AVG(length),2) AS mean_films
 FROM film
 GROUP BY rating
-HAVING mean_films > 120
+HAVING AVG(length) > 120
 ORDER BY mean_films DESC;
