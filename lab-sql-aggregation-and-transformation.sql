@@ -4,21 +4,12 @@ USE sakila;
 -- CHALLENGE 1
 -- 1.
 -- 1.1.
-SELECT title, length AS max_duration
-FROM film
-WHERE length=(
-	SELECT MAX(length)
-    FROM film);
-    
-SELECT title, length AS min_duration
-FROM film
-WHERE length=(
-	SELECT MIN(length)
-    FROM film);
-    
+SELECT MAX(length) AS max_duration, MIN(length) AS min_duration
+FROM film;
+
 -- 1.2.
 
-SELECT FLOOR(AVG(length)/60) AS Hours, FLOOR(AVG(length)-60*FLOOR(AVG(length)/60)) AS Minutes
+SELECT FLOOR(AVG(length)/60) AS Hours, FLOOR(AVG(length)%60) AS Minutes
 FROM film;
 
 -- 2.
@@ -27,13 +18,14 @@ SELECT DATEDIFF(MAX(rental_date),MIN(rental_date)) AS "Operating Total Days"
 FROM rental;
 
 -- 2.2.
-SELECT rental_id, rental_date, MONTH(rental_date) AS "Month", WEEKDAY(rental_date) AS "Weekday"
-FROm rental;
+SELECT rental_id, rental_date, MONTHNAME(rental_date) AS "Month", DAYNAME(rental_date) AS "Weekday"
+FROm rental
+LIMIT 20;
 
 -- 3.
 SELECT title, IFNULL(rental_duration,"Not Available") AS rental_duration
 FROM film
-ORDER BY rental_duration;
+ORDER BY title;
 
 
 
